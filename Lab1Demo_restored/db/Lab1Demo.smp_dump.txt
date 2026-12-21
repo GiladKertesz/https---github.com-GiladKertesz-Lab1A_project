@@ -1,0 +1,7 @@
+
+State Machine - |TOP_Project|AUDIO:inst18|melody_player_1:inst5|SM_Maestro
+Name SM_Maestro.s_ended SM_Maestro.s_gap SM_Maestro.s_playNote SM_Maestro.s_idle 
+SM_Maestro.s_idle 0 0 0 0 
+SM_Maestro.s_playNote 0 0 1 1 
+SM_Maestro.s_gap 0 1 0 1 
+SM_Maestro.s_ended 1 0 0 1 

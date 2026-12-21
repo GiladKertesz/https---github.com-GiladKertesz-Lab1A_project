@@ -1,0 +1,17 @@
+Analysis & Synthesis Status : Successful - Mon Dec 21 16:54:47 2026
+Quartus Prime Version : 17.0.0 Build 595 04/25/2017 SJ Lite Edition
+Revision Name : Lab1Demo
+Top-level Entity Name : TOP_Project
+Family : Cyclone V
+Logic utilization (in ALMs) : N/A
+Total registers : 1652
+Total pins : 95
+Total virtual pins : 0
+Total block memory bits : 311,296
+Total DSP Blocks : 2
+Total HSSI RX PCSs : 0
+Total HSSI PMA RX Deserializers : 0
+Total HSSI TX PCSs : 0
+Total HSSI PMA TX Serializers : 0
+Total PLLs : 1
+Total DLLs : 0

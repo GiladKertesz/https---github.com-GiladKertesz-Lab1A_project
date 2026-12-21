@@ -1,0 +1,131 @@
+Restore Archived Project report for Lab1Demo
+Mon Dec 07 14:55:01 2026
+Quartus Prime Version 17.0.0 Build 595 04/25/2017 SJ Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Restore Archived Project Summary
+  3. Restore Archived Project Messages
+  4. Files Restored
+  5. Files Not Restored
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2017  Intel Corporation. All rights reserved.
+Your use of Intel Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Intel Program License 
+Subscription Agreement, the Intel Quartus Prime License Agreement,
+the Intel MegaCore Function License Agreement, or other 
+applicable license agreement, including, without limitation, 
+that your use is for the sole purpose of programming logic 
+devices manufactured by Intel and sold by Intel or its 
+authorized distributors.  Please refer to the applicable 
+agreement for further details.
+
+
+
++-------------------------------------------------------------------------+
+; Restore Archived Project Summary                                        ;
++---------------------------------+---------------------------------------+
+; Restore Archived Project Status ; Successful - Mon Dec 07 14:55:01 2026 ;
+; Revision Name                   ; Lab1Demo                              ;
+; Top-level Entity Name           ; TOP_Project                           ;
+; Family                          ; Cyclone V                             ;
++---------------------------------+---------------------------------------+
+
+
++-----------------------------------+
+; Restore Archived Project Messages ;
++-----------------------------------+
+Info: Successfully restored 'C:/Users/aviv.almog/LAB1A/VGA/VGA_DEMO_Students_restored/Lab1Demo.qar' into the 'C:/Users/aviv.almog/LAB1A/VGA/VGA_DEMO_Students_restored/Lab1Demo_restored/' directory
+Info: Generated report 'Lab1Demo.restore.rpt'
+Info (23030): Evaluation of Tcl script c:/intelfpga_lite/17.0/quartus/common/tcl/apps/qpm/qar.tcl was successful
+Info: Quartus Prime Shell was successful. 0 errors, 0 warnings
+    Info: Peak virtual memory: 4829 megabytes
+    Info: Processing ended: Mon Dec 07 14:55:01 2026
+    Info: Elapsed time: 00:00:01
+    Info: Total CPU time (on all processors): 00:00:00
+
+
++-------------------------------------+
+; Files Restored                      ;
++-------------------------------------+
+; File Name                           ;
++-------------------------------------+
+; qar_info.json                       ;
+; ALL_HEXSS.bdf                       ;
+; CLK_31P5.cmp                        ;
+; CLK_31P5.qip                        ;
+; CLK_31P5.sip                        ;
+; CLK_31P5.spd                        ;
+; CLK_31P5.v                          ;
+; CLK_31P5/CLK_31P5_0002.qip          ;
+; CLK_31P5/CLK_31P5_0002.v            ;
+; CLK_31P5_sim/CLK_31P5.vo            ;
+; DE10_Standard_Audio.sdc             ;
+; KBDINTF.qxp                         ;
+; Lab1Demo.qpf                        ;
+; Lab1Demo.qsf                        ;
+; Lab1Demo_assignment_defaults.qdf    ;
+; RTL/AUDIO/AUDIO.bdf                 ;
+; RTL/AUDIO/JukeBox1.sv               ;
+; RTL/AUDIO/Mili_sec_counter.sv       ;
+; RTL/AUDIO/SinTable.sv               ;
+; RTL/AUDIO/ToneDecoder.sv            ;
+; RTL/AUDIO/addr_counter.sv           ;
+; RTL/AUDIO/melody_player_1.sv        ;
+; RTL/AUDIO/prescaler.sv              ;
+; RTL/AUDIO/songs.mif                 ;
+; RTL/KEYBOARDX/TOP_KBD.bdf           ;
+; RTL/KEYBOARDX/keyPad_decoder.sv     ;
+; RTL/KEYBOARDX/random.sv             ;
+; RTL/KEYBOARDX/simple_up_counter.sv  ;
+; RTL/Seg7/SEG7.SV                    ;
+; RTL/VGA/HART_DISPLAY.bdf            ;
+; RTL/VGA/HartsMatrixBitMap.sv        ;
+; RTL/VGA/MyConstant.sv               ;
+; RTL/VGA/NumbersBitMap.sv            ;
+; RTL/VGA/Smiley_Block_T.bdf          ;
+; RTL/VGA/TOP_Project.bdf             ;
+; RTL/VGA/TOP_VGA_DEMO.bdf            ;
+; RTL/VGA/VGA_Controller.sv           ;
+; RTL/VGA/back_ground_draw.sv         ;
+; RTL/VGA/game_controller.sv          ;
+; RTL/VGA/objects_mux.sv              ;
+; RTL/VGA/smileyBitMap.sv             ;
+; RTL/VGA/smiley_move.sv              ;
+; RTL/VGA/square_Hart_object.sv       ;
+; RTL/VGA/square_object.sv            ;
+; RTL/VGA_BG.mif                      ;
+; RTL/heart1.mif                      ;
+; RTL/heart2.mif                      ;
+; RTL/numbers.mif                     ;
+; RTL/smiely.mif                      ;
+; assignment_defaults.qdf             ;
+; audio_codec_controller.QXP          ;
+; constraints/DE10_Standard_Audio.sdc ;
+; constraints/pin.tcl                 ;
+; db/stp1_auto_stripped.stp           ;
+; output_files/Chain1.cdf             ;
+; output_files/Chain2.cdf             ;
+; stp1.stp                            ;
++-------------------------------------+
+
+
++--------------------+
+; Files Not Restored ;
++--------------------+
+; File Name          ;
++--------------------+
+
+
