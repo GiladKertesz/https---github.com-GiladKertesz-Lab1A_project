@@ -2578,7 +2578,7 @@ agreement for further details.
 	(pt 512 408)
 )
 (connector
-	(text "collision_bullet_Hart" (rect -358 800 -259 817)(font "Intel Clear" ))
+	(text "alienHit" (rect -358 800 -322 817)(font "Intel Clear" ))
 	(pt -432 816)
 	(pt -248 816)
 )

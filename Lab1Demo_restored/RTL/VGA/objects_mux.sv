@@ -43,8 +43,10 @@ begin
 	end
 	
 	else begin
-		if (bulletDrawingRequest == 1'b1 )   
-			RGBOut <= bulletRGB;  //first priority 
+		if (winDrawRequest)
+			RGBOut <= winRGB;  //first priority: win screen covers everything
+		else if (bulletDrawingRequest == 1'b1 )   
+			RGBOut <= bulletRGB;
 		
 		 
 //--- add logic for box here ------------------------------------------------------		
@@ -60,8 +62,6 @@ begin
 				RGBOut <= backGroundRGB ;
 		else if (playerDrawingRequest)
 			RGBOut <= playerRGB ;
-		else if (winDrawRequest)
-			RGBOut <= winRGB;
 		else RGBOut <= RGB_MIF ;// last priority 
 		end ; 
 	end
