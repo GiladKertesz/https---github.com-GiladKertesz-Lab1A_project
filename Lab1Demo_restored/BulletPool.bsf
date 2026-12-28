@@ -116,6 +116,13 @@ agreement for further details.
 		(line (pt 0 224)(pt 16 224)(line_width 1))
 	)
 	(port
+		(pt 0 240)
+		(input)
+		(text "shieldDrawingRequest" (rect 0 0 87 12)(font "Arial" ))
+		(text "shieldDrawingRequest" (rect 21 235 108 247)(font "Arial" ))
+		(line (pt 0 240)(pt 16 240)(line_width 1))
+	)
+	(port
 		(pt 280 32)
 		(output)
 		(text "bulletDrawingRequest" (rect 0 0 84 12)(font "Arial" ))
@@ -156,6 +163,27 @@ agreement for further details.
 		(text "playerHit" (rect 0 0 35 12)(font "Arial" ))
 		(text "playerHit" (rect 224 107 259 119)(font "Arial" ))
 		(line (pt 280 112)(pt 264 112)(line_width 1))
+	)
+	(port
+		(pt 280 128)
+		(output)
+		(text "shieldHit" (rect 0 0 31 12)(font "Arial" ))
+		(text "shieldHit" (rect 228 123 259 135)(font "Arial" ))
+		(line (pt 280 128)(pt 264 128)(line_width 1))
+	)
+	(port
+		(pt 280 144)
+		(output)
+		(text "shieldHitX[10..0]" (rect 0 0 61 12)(font "Arial" ))
+		(text "shieldHitX[10..0]" (rect 198 139 259 151)(font "Arial" ))
+		(line (pt 280 144)(pt 264 144)(line_width 3))
+	)
+	(port
+		(pt 280 160)
+		(output)
+		(text "shieldHitY[10..0]" (rect 0 0 62 12)(font "Arial" ))
+		(text "shieldHitY[10..0]" (rect 197 155 259 167)(font "Arial" ))
+		(line (pt 280 160)(pt 264 160)(line_width 3))
 	)
 	(parameter
 		"NUM_BULLETS"
