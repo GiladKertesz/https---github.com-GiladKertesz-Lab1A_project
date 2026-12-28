@@ -21,9 +21,9 @@ agreement for further details.
 */
 (header "symbol" (version "1.1"))
 (symbol
-	(rect 16 16 264 416)
+	(rect 16 16 264 448)
 	(text "objects_mux" (rect 5 0 55 12)(font "Arial" ))
-	(text "inst" (rect 8 384 20 396)(font "Arial" ))
+	(text "inst" (rect 8 416 20 428)(font "Arial" ))
 	(port
 		(pt 0 32)
 		(input)
@@ -172,6 +172,20 @@ agreement for further details.
 		(line (pt 0 352)(pt 16 352)(line_width 3))
 	)
 	(port
+		(pt 0 368)
+		(input)
+		(text "shieldDrawingRequest" (rect 0 0 87 12)(font "Arial" ))
+		(text "shieldDrawingRequest" (rect 21 363 108 375)(font "Arial" ))
+		(line (pt 0 368)(pt 16 368)(line_width 1))
+	)
+	(port
+		(pt 0 384)
+		(input)
+		(text "shieldRGB[7..0]" (rect 0 0 62 12)(font "Arial" ))
+		(text "shieldRGB[7..0]" (rect 21 379 83 391)(font "Arial" ))
+		(line (pt 0 384)(pt 16 384)(line_width 3))
+	)
+	(port
 		(pt 248 32)
 		(output)
 		(text "RGBOut[7..0]" (rect 0 0 55 12)(font "Arial" ))
@@ -179,6 +193,6 @@ agreement for further details.
 		(line (pt 248 32)(pt 232 32)(line_width 3))
 	)
 	(drawing
-		(rectangle (rect 16 16 232 384)(line_width 1))
+		(rectangle (rect 16 16 232 416)(line_width 1))
 	)
 )

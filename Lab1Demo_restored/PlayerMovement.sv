@@ -7,7 +7,7 @@ module PlayerMovement (
   localparam int SPEED = 4;                  // pixels per frame
   localparam int PLAYER_W = 32;
   localparam int MIN_X = 32, MAX_X = 607 - PLAYER_W; // inside the borders
-  localparam int START_Y = 420;
+  localparam int START_Y = 408;                  // bottom (y 439) stays above the border band at 443
 
   always_ff @(posedge clk or negedge resetN)
     if (!resetN) begin

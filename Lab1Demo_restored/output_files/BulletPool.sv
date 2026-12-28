@@ -48,6 +48,7 @@ module BulletPool #(
 	// targets for collision (the drawingRequests that go to the mux)
 	input  logic alienDrawingRequest,           // HartsMatrixBitMap drawingRequest
 	input  logic playerDrawingRequest,          // PlayerBitMap drawingRequest
+	input  logic shieldDrawingRequest,          // Shields drawingRequest (blocks monster bullets)
 
 	// to the mux
 	output logic bulletDrawingRequest,
@@ -57,7 +58,10 @@ module BulletPool #(
 	output logic alienHit,                      // -> AlienAliveMap hit
 	output logic signed [10:0] alienHitX,       // -> AlienAliveMap hitX
 	output logic signed [10:0] alienHitY,       // -> AlienAliveMap hitY
-	output logic playerHit                      // -> lives counter / game over
+	output logic playerHit,                     // -> lives counter / game over
+	output logic shieldHit,                     // -> Shields hit
+	output logic signed [10:0] shieldHitX,      // -> Shields hitX
+	output logic signed [10:0] shieldHitY       // -> Shields hitY
 );
 
 localparam int IDXW = $clog2(NUM_BULLETS);
@@ -142,6 +146,7 @@ assign bulletRGB = owner[drawIdx] ? PLAYER_BULLET_COLOR : MONSTER_BULLET_COLOR;
 
 wire hitsAlien  = drawLive &&  owner[drawIdx] && alienDrawingRequest;
 wire hitsPlayer = drawLive && !owner[drawIdx] && playerDrawingRequest;
+wire hitsShield = drawLive && !owner[drawIdx] && shieldDrawingRequest;
 
 // ---------------------------------------------------------------------------
 // Slot state: spawn, move, free
@@ -157,10 +162,14 @@ begin
 		alienHitX    <= '0;
 		alienHitY    <= '0;
 		playerHit    <= 1'b0;
+		shieldHit    <= 1'b0;
+		shieldHitX   <= '0;
+		shieldHitY   <= '0;
 	end
 	else begin
 		alienHit  <= 1'b0;
 		playerHit <= 1'b0;
+		shieldHit <= 1'b0;
 
 		// once per frame: move, retire, spawn
 		if (startOfFrame) begin
@@ -198,6 +207,12 @@ begin
 			alienHit  <= 1'b1;
 			alienHitX <= bx[drawIdx][10:0] + (BULLET_W/2);
 			alienHitY <= pySR[DRAW_LATENCY-1];
+		end
+		else if (hitsShield) begin
+			active[drawIdx] <= 1'b0;
+			shieldHit  <= 1'b1;
+			shieldHitX <= bx[drawIdx][10:0] + (BULLET_W/2);
+			shieldHitY <= pySR[DRAW_LATENCY-1];
 		end
 		else if (hitsPlayer) begin
 			active[drawIdx] <= 1'b0;

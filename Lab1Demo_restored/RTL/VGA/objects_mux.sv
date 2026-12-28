@@ -38,6 +38,8 @@ module	objects_mux	(
 					input 	logic [7:0] livesRGB,
 					input 	logic scoreDrawingRequest,
 					input 	logic [7:0] scoreRGB,
+					input 	logic shieldDrawingRequest,
+					input 	logic [7:0] shieldRGB,
 			  
 				   output	logic	[7:0] RGBOut
 );
@@ -70,6 +72,8 @@ begin
 			RGBOut <= scoreRGB;
  		else if (HartDrawingRequest == 1'b1)
 				RGBOut <= hartRGB;
+		else if (shieldDrawingRequest)
+			RGBOut <= shieldRGB;
 		else if (BGDrawingRequest == 1'b1)
 				RGBOut <= backGroundRGB ;
 		else if (playerDrawingRequest)
