@@ -21,9 +21,9 @@ agreement for further details.
 */
 (header "symbol" (version "1.1"))
 (symbol
-	(rect 16 16 264 384)
+	(rect 16 16 264 416)
 	(text "objects_mux" (rect 5 0 55 12)(font "Arial" ))
-	(text "inst" (rect 8 352 20 364)(font "Arial" ))
+	(text "inst" (rect 8 384 20 396)(font "Arial" ))
 	(port
 		(pt 0 32)
 		(input)
@@ -158,6 +158,20 @@ agreement for further details.
 		(line (pt 0 320)(pt 16 320)(line_width 3))
 	)
 	(port
+		(pt 0 336)
+		(input)
+		(text "scoreDrawingRequest" (rect 0 0 88 12)(font "Arial" ))
+		(text "scoreDrawingRequest" (rect 21 331 109 343)(font "Arial" ))
+		(line (pt 0 336)(pt 16 336)(line_width 1))
+	)
+	(port
+		(pt 0 352)
+		(input)
+		(text "scoreRGB[7..0]" (rect 0 0 63 12)(font "Arial" ))
+		(text "scoreRGB[7..0]" (rect 21 347 84 359)(font "Arial" ))
+		(line (pt 0 352)(pt 16 352)(line_width 3))
+	)
+	(port
 		(pt 248 32)
 		(output)
 		(text "RGBOut[7..0]" (rect 0 0 55 12)(font "Arial" ))
@@ -165,6 +179,6 @@ agreement for further details.
 		(line (pt 248 32)(pt 232 32)(line_width 3))
 	)
 	(drawing
-		(rectangle (rect 16 16 232 352)(line_width 1))
+		(rectangle (rect 16 16 232 384)(line_width 1))
 	)
 )

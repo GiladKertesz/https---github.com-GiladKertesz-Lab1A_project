@@ -36,6 +36,8 @@ module	objects_mux	(
 					input 	logic [7:0] loseRGB,
 					input 	logic livesDrawingRequest,
 					input 	logic [7:0] livesRGB,
+					input 	logic scoreDrawingRequest,
+					input 	logic [7:0] scoreRGB,
 			  
 				   output	logic	[7:0] RGBOut
 );
@@ -64,6 +66,8 @@ begin
 //---------------------------------------------------------------------------------		
 		else if (livesDrawingRequest)
 			RGBOut <= livesRGB;
+		else if (scoreDrawingRequest)
+			RGBOut <= scoreRGB;
  		else if (HartDrawingRequest == 1'b1)
 				RGBOut <= hartRGB;
 		else if (BGDrawingRequest == 1'b1)

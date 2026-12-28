@@ -310,6 +310,7 @@ set_global_assignment -name SYSTEMVERILOG_FILE playerBitmap.sv
 set_global_assignment -name SYSTEMVERILOG_FILE RTL/VGA/AlienAliveMap.sv
 set_global_assignment -name SYSTEMVERILOG_FILE RTL/VGA/PlayerLives.sv
 set_global_assignment -name SYSTEMVERILOG_FILE RTL/VGA/LoseScreen.sv
+set_global_assignment -name SYSTEMVERILOG_FILE RTL/VGA/Score.sv
 set_global_assignment -name SYSTEMVERILOG_FILE output_files/BulletPool.sv
 set_global_assignment -name SYSTEMVERILOG_FILE output_files/MonsterShots.sv
 set_global_assignment -name SYSTEMVERILOG_FILE RTL/winScreenBitMap.sv

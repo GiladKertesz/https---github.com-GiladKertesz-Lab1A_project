@@ -28,7 +28,9 @@ module AlienAliveMap #(
 
 	output logic insideAliveCell,               // to HartsMatrixBitMap InsideRectangle
 	output logic allDead,                       // every alien destroyed: level cleared
-	output logic [ROWS*COLS-1:0] aliveFlat      // to MonsterShooter: bit (row*COLS + col)
+	output logic [ROWS*COLS-1:0] aliveFlat,     // to MonsterShooter: bit (row*COLS + col)
+	output logic kill,                          // one-clock pulse per alien destroyed
+	output logic [6:0] killIndex                // its bit in aliveFlat
 );
 
 logic [COLS-1:0] alive [ROWS];   // alive[row][col], 1 = alien still there
@@ -49,9 +51,17 @@ begin
 	if (!resetN) begin
 		for (int r = 0; r < ROWS; r++)
 			alive[r] <= '1;                     // all aliens alive at start
+		kill      <= 1'b0;
+		killIndex <= '0;
 	end
-	else if (hit && hitInGrid)
-		alive[hitRow][hitCol] <= 1'b0;
+	else begin
+		kill <= 1'b0;
+		if (hit && hitInGrid && alive[hitRow][hitCol]) begin
+			alive[hitRow][hitCol] <= 1'b0;
+			kill      <= 1'b1;
+			killIndex <= hitRow * COLS + hitCol;
+		end
+	end
 end
 
 assign insideAliveCell = squareDrawingRequest && (curCol < COLS) && (curRow < ROWS)

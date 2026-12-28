@@ -14,7 +14,8 @@ module	HartsMatrixBitMap	(
 					input logic collision_Smiley_Hart,
 
 					output	logic	drawingRequest, //output that the pixel should be dispalyed 
-					output	logic	[7:0] RGBout  //rgb value from the bitmap 
+					output	logic	[7:0] RGBout,  //rgb value from the bitmap 
+					output	logic	[127:0] bigAliens  // 1 = type-2 alien at bit (row*16 + col), for the score
  ) ;
  
 
@@ -132,6 +133,11 @@ begin
 
 	end 
 end
+
+always_comb
+	for (int r = 0; r < MAZE_HEIGHT_Y; r++)
+		for (int c = 0; c < MAZE_WIDTH_X; c++)
+			bigAliens[r*MAZE_WIDTH_X + c] = (MazeDefaultBitMapMask[r][c] == 4'h2);
 
 //==----------------------------------------------------------------------------------------------------------------=
 // decide if to draw the pixel or not 
