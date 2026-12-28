@@ -21,9 +21,9 @@ agreement for further details.
 */
 (header "symbol" (version "1.1"))
 (symbol
-	(rect 16 16 320 224)
+	(rect 16 16 320 256)
 	(text "AlienAliveMap" (rect 5 0 64 12)(font "Arial" ))
-	(text "inst" (rect 8 192 20 204)(font "Arial" ))
+	(text "inst" (rect 8 224 20 236)(font "Arial" ))
 	(port
 		(pt 0 32)
 		(input)
@@ -95,6 +95,20 @@ agreement for further details.
 		(line (pt 0 176)(pt 16 176)(line_width 3))
 	)
 	(port
+		(pt 0 192)
+		(input)
+		(text "startOfFrame" (rect 0 0 53 12)(font "Arial" ))
+		(text "startOfFrame" (rect 21 187 74 199)(font "Arial" ))
+		(line (pt 0 192)(pt 16 192)(line_width 1))
+	)
+	(port
+		(pt 0 208)
+		(input)
+		(text "alienDrawingRequest" (rect 0 0 82 12)(font "Arial" ))
+		(text "alienDrawingRequest" (rect 21 203 103 215)(font "Arial" ))
+		(line (pt 0 208)(pt 16 208)(line_width 1))
+	)
+	(port
 		(pt 304 32)
 		(output)
 		(text "insideAliveCell" (rect 0 0 56 12)(font "Arial" ))
@@ -131,7 +145,7 @@ agreement for further details.
 		""
 		(type "PARAMETER_SIGNED_DEC")	)
 	(drawing
-		(rectangle (rect 16 16 288 192)(line_width 1))
+		(rectangle (rect 16 16 288 224)(line_width 1))
 	)
 	(annotation_block (parameter)(rect 320 -64 420 16))
 )

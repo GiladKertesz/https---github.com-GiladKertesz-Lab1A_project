@@ -4,6 +4,9 @@
 //     InsideRectangle(bitmap) = drawingRequest(square) AND cellAlive
 // so a dead alien is simply never drawn (and can't be hit again).
 // Grid: COLS x ROWS cells of CELL x CELL pixels (default 16 x 8 of 32x32 = 512x256).
+// allDead: goes high when a WHOLE frame passes with no alien pixel drawn, then stays high
+// until reset. This works whatever the matrix layout is, including empty cells
+// (cells with no alien in HartsMatrixBitMap never get hit, so counting the alive bits could never reach 0).
 
 module AlienAliveMap #(
 	parameter int COLS = 16,
@@ -12,6 +15,8 @@ module AlienAliveMap #(
 ) (
 	input  logic clk,
 	input  logic resetN,
+	input  logic startOfFrame,                  // same net as MatrixMovement
+	input  logic alienDrawingRequest,           // HartsMatrixBitMap drawingRequest (the one to the mux)
 	input  logic [10:0] offsetX,                // from the matrix square_object
 	input  logic [10:0] offsetY,
 	input  logic squareDrawingRequest,          // from the matrix square_object
@@ -55,10 +60,23 @@ always_comb
 	for (int r = 0; r < ROWS; r++)
 		aliveFlat[r*COLS +: COLS] = alive[r];
 
-always_comb begin
-	allDead = 1'b1;
-	for (int r = 0; r < ROWS; r++)
-		if (alive[r] != '0) allDead = 1'b0;
+// level cleared = one full frame with no alien drawn
+logic sawAlien, primed;   // primed: skip the first (partial) frame after reset
+always_ff @(posedge clk or negedge resetN)
+begin
+	if (!resetN) begin
+		sawAlien <= 1'b0;
+		primed   <= 1'b0;
+		allDead  <= 1'b0;
+	end
+	else if (startOfFrame) begin
+		if (primed && !sawAlien)
+			allDead <= 1'b1;                    // stays high until reset
+		primed   <= 1'b1;
+		sawAlien <= 1'b0;
+	end
+	else if (alienDrawingRequest)
+		sawAlien <= 1'b1;
 end
 
 endmodule

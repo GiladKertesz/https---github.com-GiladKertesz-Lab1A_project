@@ -469,9 +469,9 @@ agreement for further details.
 	)
 )
 (symbol
-	(rect 456 568 760 776)
+	(rect 456 568 760 808)
 	(text "AlienAliveMap" (rect 5 0 73 12)(font "Arial" ))
-	(text "inst1" (rect 8 192 31 204)(font "Arial" ))
+	(text "inst1" (rect 8 224 31 236)(font "Arial" ))
 	(port
 		(pt 0 32)
 		(input)
@@ -543,6 +543,20 @@ agreement for further details.
 		(line (pt 0 176)(pt 16 176)(line_width 3))
 	)
 	(port
+		(pt 0 192)
+		(input)
+		(text "startOfFrame" (rect 0 0 67 12)(font "Arial" ))
+		(text "startOfFrame" (rect 21 187 88 199)(font "Arial" ))
+		(line (pt 0 192)(pt 16 192))
+	)
+	(port
+		(pt 0 208)
+		(input)
+		(text "alienDrawingRequest" (rect 0 0 102 12)(font "Arial" ))
+		(text "alienDrawingRequest" (rect 21 203 123 215)(font "Arial" ))
+		(line (pt 0 208)(pt 16 208))
+	)
+	(port
 		(pt 304 32)
 		(output)
 		(text "insideAliveCell" (rect 0 0 71 12)(font "Arial" ))
@@ -579,7 +593,7 @@ agreement for further details.
 		""
 		(type "PARAMETER_SIGNED_DEC")	)
 	(drawing
-		(rectangle (rect 16 16 288 192))
+		(rectangle (rect 16 16 288 224))
 	)
 	(annotation_block (parameter)(rect 760 488 936 568))
 )
@@ -802,6 +816,16 @@ agreement for further details.
 	(pt 456 440)
 	(pt 776 440)
 	(bus)
+)
+(connector
+	(text "startOfFrame" (rect 376 744 439 761)(font "Intel Clear" ))
+	(pt 368 760)
+	(pt 456 760)
+)
+(connector
+	(text "HartDrwingRequest" (rect 360 760 452 777)(font "Intel Clear" ))
+	(pt 352 776)
+	(pt 456 776)
 )
 (junction (pt 472 424))
 (junction (pt 456 440))
