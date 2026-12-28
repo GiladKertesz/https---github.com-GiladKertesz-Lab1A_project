@@ -1,0 +1,20 @@
+# Quartus build databases (regenerated on every compile)
+db/
+incremental_db/
+greybox_tmp/
+simulation/
+
+# Compile outputs. output_files/ also holds real project files
+# (BulletPool.sv, MonsterShots.sv and the programmer chains), so keep those.
+**/output_files/*
+!**/output_files/*.sv
+!**/output_files/*.cdf
+
+# Quartus per-user and generated files
+*.qws
+*.qdf
+*.qarlog
+*.restore.rpt
+qar_info.json
+c5_pin_model_dump.txt
+*.bak
