@@ -1,5 +1,5 @@
 // (c) Technion IIT, Department of Electrical Engineering 2025
-// Score: adds points for every alien killed (more for the big type) and draws the number
+// Score: adds points for every hit on an alien (more for its later forms) and draws the number
 // with the 16x32 digits of numbers.mif. The score is kept in BCD, so drawing needs no division.
 // Output latency = 2 clocks, like square_object + bitmap.
 
@@ -7,15 +7,15 @@ module Score #(
 	parameter int DIGITS       = 5,
 	parameter int TOP_X        = 520,
 	parameter int TOP_Y        = 0,
-	parameter int BIG_POINTS   = 30,
-	parameter int SMALL_POINTS = 10,
+	parameter int FIRST_POINTS  = 10,
+	parameter int SECOND_POINTS = 20,
+	parameter int THIRD_POINTS  = 30,
 	parameter logic [7:0] COLOR = 8'hFC
 ) (
 	input  logic clk,
 	input  logic resetN,
-	input  logic kill,               // from AlienAliveMap
-	input  logic [6:0] killIndex,
-	input  logic [127:0] bigAliens,  // from HartsMatrixBitMap
+	input  logic hitLanded,          // from AlienAliveMap
+	input  logic [1:0] hitStage,     // form of the alien that was hit
 	input  logic [10:0] pixelX,
 	input  logic [10:0] pixelY,
 
@@ -32,13 +32,14 @@ endfunction
 logic [3:0] score [DIGITS];      // score[0] = ones
 logic [4:0] sum   [DIGITS];
 logic [DIGITS:0] carry;
-wire isBig = bigAliens[killIndex];
 
-// score + points of the killed alien, one decimal digit at a time
+// score + points of the alien that was hit, one decimal digit at a time
 always_comb begin
 	carry[0] = 1'b0;
 	for (int i = 0; i < DIGITS; i++) begin
-		sum[i]     = score[i] + carry[i] + (isBig ? decimalDigit(BIG_POINTS, i) : decimalDigit(SMALL_POINTS, i));
+		sum[i]     = score[i] + carry[i] + (hitStage == 2'd0 ? decimalDigit(FIRST_POINTS, i)  :
+		                                    hitStage == 2'd1 ? decimalDigit(SECOND_POINTS, i) :
+		                                                       decimalDigit(THIRD_POINTS, i));
 		carry[i+1] = (sum[i] > 9);
 	end
 end
@@ -47,7 +48,7 @@ always_ff @(posedge clk or negedge resetN)
 	if (!resetN)
 		for (int i = 0; i < DIGITS; i++)
 			score[i] <= 4'd0;
-	else if (kill)
+	else if (hitLanded)
 		for (int i = 0; i < DIGITS; i++)
 			score[i] <= carry[i+1] ? sum[i] - 5'd10 : sum[i];
 

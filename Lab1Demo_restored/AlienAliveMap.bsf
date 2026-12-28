@@ -132,25 +132,32 @@ agreement for further details.
 	(port
 		(pt 304 80)
 		(output)
-		(text "kill" (rect 0 0 8 12)(font "Arial" ))
-		(text "kill" (rect 275 75 283 87)(font "Arial" ))
+		(text "hitLanded" (rect 0 0 8 12)(font "Arial" ))
+		(text "hitLanded" (rect 275 75 283 87)(font "Arial" ))
 		(line (pt 304 80)(pt 288 80)(line_width 1))
 	)
 	(port
 		(pt 304 96)
 		(output)
-		(text "killIndex[6..0]" (rect 0 0 49 12)(font "Arial" ))
-		(text "killIndex[6..0]" (rect 234 91 283 103)(font "Arial" ))
+		(text "hitStage[1..0]" (rect 0 0 49 12)(font "Arial" ))
+		(text "hitStage[1..0]" (rect 234 91 283 103)(font "Arial" ))
 		(line (pt 304 96)(pt 288 96)(line_width 3))
+	)
+	(port
+		(pt 304 112)
+		(output)
+		(text "cellStage[1..0]" (rect 0 0 90 12)(font "Arial" ))
+		(text "cellStage[1..0]" (rect 193 107 283 119)(font "Arial" ))
+		(line (pt 304 112)(pt 288 112)(line_width 3))
 	)
 	(parameter
 		"COLS"
-		"16"
+		"12"
 		""
 		(type "PARAMETER_SIGNED_DEC")	)
 	(parameter
 		"ROWS"
-		"8"
+		"5"
 		""
 		(type "PARAMETER_SIGNED_DEC")	)
 	(parameter

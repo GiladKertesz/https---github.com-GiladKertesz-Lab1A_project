@@ -96,12 +96,12 @@ agreement for further details.
 	)
 	(parameter
 		"COLS"
-		"16"
+		"12"
 		""
 		(type "PARAMETER_SIGNED_DEC")	)
 	(parameter
 		"ROWS"
-		"8"
+		"5"
 		""
 		(type "PARAMETER_SIGNED_DEC")	)
 	(parameter

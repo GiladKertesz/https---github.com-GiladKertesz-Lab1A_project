@@ -1205,12 +1205,12 @@ agreement for further details.
 	)
 	(parameter
 		"COLS"
-		"16"
+		"12"
 		""
 		(type "PARAMETER_SIGNED_DEC")	)
 	(parameter
 		"ROWS"
-		"8"
+		"5"
 		""
 		(type "PARAMETER_SIGNED_DEC")	)
 	(parameter
@@ -1475,13 +1475,6 @@ agreement for further details.
 		(line (pt 0 96)(pt 16 96))
 	)
 	(port
-		(pt 0 112)
-		(input)
-		(text "HART_SELECT" (rect 0 0 87 19)(font "Intel Clear" (font_size 8)))
-		(text "HART_SELECT" (rect 21 107 108 126)(font "Intel Clear" (font_size 8)))
-		(line (pt 0 112)(pt 16 112))
-	)
-	(port
 		(pt 0 128)
 		(input)
 		(text "collision_Smiley_Hart" (rect 0 0 128 19)(font "Intel Clear" (font_size 8)))
@@ -1540,30 +1533,23 @@ agreement for further details.
 	(port
 		(pt 312 112)
 		(output)
-		(text "AliveVector[127..0]" (rect 0 0 114 19)(font "Intel Clear" (font_size 8)))
-		(text "AliveVector[127..0]" (rect 177 107 291 126)(font "Intel Clear" (font_size 8)))
+		(text "AliveVector[59..0]" (rect 0 0 114 19)(font "Intel Clear" (font_size 8)))
+		(text "AliveVector[59..0]" (rect 177 107 291 126)(font "Intel Clear" (font_size 8)))
 		(line (pt 312 112)(pt 296 112)(line_width 3))
 	)
 	(port
 		(pt 312 128)
 		(output)
-		(text "kill" (rect 0 0 24 19)(font "Intel Clear" (font_size 8)))
-		(text "kill" (rect 267 123 291 142)(font "Intel Clear" (font_size 8)))
+		(text "hitLanded" (rect 0 0 24 19)(font "Intel Clear" (font_size 8)))
+		(text "hitLanded" (rect 267 123 291 142)(font "Intel Clear" (font_size 8)))
 		(line (pt 312 128)(pt 296 128))
 	)
 	(port
 		(pt 312 144)
 		(output)
-		(text "killIndex[6..0]" (rect 0 0 90 19)(font "Intel Clear" (font_size 8)))
-		(text "killIndex[6..0]" (rect 201 139 291 158)(font "Intel Clear" (font_size 8)))
+		(text "hitStage[1..0]" (rect 0 0 90 19)(font "Intel Clear" (font_size 8)))
+		(text "hitStage[1..0]" (rect 201 139 291 158)(font "Intel Clear" (font_size 8)))
 		(line (pt 312 144)(pt 296 144)(line_width 3))
-	)
-	(port
-		(pt 312 160)
-		(output)
-		(text "bigAliens[127..0]" (rect 0 0 102 19)(font "Intel Clear" (font_size 8)))
-		(text "bigAliens[127..0]" (rect 189 155 291 174)(font "Intel Clear" (font_size 8)))
-		(line (pt 312 160)(pt 296 160)(line_width 3))
 	)
 	(drawing
 		(rectangle (rect 16 16 296 176))
@@ -2255,9 +2241,9 @@ agreement for further details.
 	(annotation_block (parameter)(rect 1664 1176 1764 1256))
 )
 (symbol
-	(rect 1440 1456 1672 1632)
+	(rect 1440 1456 1656 1600)
 	(text "Score" (rect 5 0 28 12)(font "Arial" ))
-	(text "inst25" (rect 8 160 20 172)(font "Arial" ))
+	(text "inst25" (rect 8 128 20 140)(font "Arial" ))
 	(port
 		(pt 0 32)
 		(input)
@@ -2275,51 +2261,44 @@ agreement for further details.
 	(port
 		(pt 0 64)
 		(input)
-		(text "kill" (rect 0 0 8 12)(font "Arial" ))
-		(text "kill" (rect 21 59 29 71)(font "Arial" ))
+		(text "hitLanded" (rect 0 0 37 12)(font "Arial" ))
+		(text "hitLanded" (rect 21 59 58 71)(font "Arial" ))
 		(line (pt 0 64)(pt 16 64)(line_width 1))
 	)
 	(port
 		(pt 0 80)
 		(input)
-		(text "killIndex[6..0]" (rect 0 0 49 12)(font "Arial" ))
-		(text "killIndex[6..0]" (rect 21 75 70 87)(font "Arial" ))
+		(text "hitStage[1..0]" (rect 0 0 49 12)(font "Arial" ))
+		(text "hitStage[1..0]" (rect 21 75 70 87)(font "Arial" ))
 		(line (pt 0 80)(pt 16 80)(line_width 3))
 	)
 	(port
 		(pt 0 96)
 		(input)
-		(text "bigAliens[127..0]" (rect 0 0 63 12)(font "Arial" ))
-		(text "bigAliens[127..0]" (rect 21 91 84 103)(font "Arial" ))
+		(text "pixelX[10..0]" (rect 0 0 46 12)(font "Arial" ))
+		(text "pixelX[10..0]" (rect 21 91 67 103)(font "Arial" ))
 		(line (pt 0 96)(pt 16 96)(line_width 3))
 	)
 	(port
 		(pt 0 112)
 		(input)
-		(text "pixelX[10..0]" (rect 0 0 46 12)(font "Arial" ))
-		(text "pixelX[10..0]" (rect 21 107 67 119)(font "Arial" ))
+		(text "pixelY[10..0]" (rect 0 0 47 12)(font "Arial" ))
+		(text "pixelY[10..0]" (rect 21 107 68 119)(font "Arial" ))
 		(line (pt 0 112)(pt 16 112)(line_width 3))
 	)
 	(port
-		(pt 0 128)
-		(input)
-		(text "pixelY[10..0]" (rect 0 0 47 12)(font "Arial" ))
-		(text "pixelY[10..0]" (rect 21 123 68 135)(font "Arial" ))
-		(line (pt 0 128)(pt 16 128)(line_width 3))
-	)
-	(port
-		(pt 232 32)
+		(pt 216 32)
 		(output)
 		(text "drawingRequest" (rect 0 0 63 12)(font "Arial" ))
-		(text "drawingRequest" (rect 148 27 211 39)(font "Arial" ))
-		(line (pt 232 32)(pt 216 32)(line_width 1))
+		(text "drawingRequest" (rect 132 27 195 39)(font "Arial" ))
+		(line (pt 216 32)(pt 200 32)(line_width 1))
 	)
 	(port
-		(pt 232 48)
+		(pt 216 48)
 		(output)
 		(text "RGBout[7..0]" (rect 0 0 53 12)(font "Arial" ))
-		(text "RGBout[7..0]" (rect 158 43 211 55)(font "Arial" ))
-		(line (pt 232 48)(pt 216 48)(line_width 3))
+		(text "RGBout[7..0]" (rect 142 43 195 55)(font "Arial" ))
+		(line (pt 216 48)(pt 200 48)(line_width 3))
 	)
 	(parameter
 		"DIGITS"
@@ -2337,13 +2316,18 @@ agreement for further details.
 		""
 		(type "PARAMETER_SIGNED_DEC")	)
 	(parameter
-		"BIG_POINTS"
-		"30"
+		"FIRST_POINTS"
+		"10"
 		""
 		(type "PARAMETER_SIGNED_DEC")	)
 	(parameter
-		"SMALL_POINTS"
-		"10"
+		"SECOND_POINTS"
+		"20"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"THIRD_POINTS"
+		"30"
 		""
 		(type "PARAMETER_SIGNED_DEC")	)
 	(parameter
@@ -2352,9 +2336,9 @@ agreement for further details.
 		""
 		(type "PARAMETER_UNSIGNED_BIN")	)
 	(drawing
-		(rectangle (rect 16 16 216 160)(line_width 1))
+		(rectangle (rect 16 16 200 128)(line_width 1))
 	)
-	(annotation_block (parameter)(rect 1672 1376 1772 1456))
+(annotation_block (parameter)(rect 1656 1376 1756 1456))
 )
 (connector
 	(text "resetN" (rect -134 176 -104 193)(font "Intel Clear" ))
@@ -2790,11 +2774,6 @@ agreement for further details.
 	(pt -440 752)
 )
 (connector
-	(text "keypadValid" (rect -358 784 -298 801)(font "Intel Clear" ))
-	(pt -400 800)
-	(pt -248 800)
-)
-(connector
 	(text "startOfFrame" (rect -422 768 -359 785)(font "Intel Clear" ))
 	(pt -248 784)
 	(pt -424 784)
@@ -3124,7 +3103,7 @@ agreement for further details.
 	(pt 1840 488)
 )
 (connector
-	(text "AliveVector[127..0]" (rect 1450 536 1540 553)(font "Intel Clear" ))
+	(text "AliveVector[59..0]" (rect 1450 536 1540 553)(font "Intel Clear" ))
 	(pt 1440 552)
 	(pt 1544 552)
 	(bus)
@@ -3145,7 +3124,7 @@ agreement for further details.
 	(bus)
 )
 (connector
-	(text "AliveVector[127..0]" (rect 66 784 156 801)(font "Intel Clear" ))
+	(text "AliveVector[59..0]" (rect 66 784 156 801)(font "Intel Clear" ))
 	(pt 64 800)
 	(pt 160 800)
 	(bus)
@@ -3435,20 +3414,25 @@ agreement for further details.
 	(bus)
 )
 (connector
-	(text "kill" (rect 72 800 100 817)(font "Intel Clear" ))
+	(text "scoreDrawingRequest" (rect 400 664 533 681)(font "Intel Clear" ))
+	(pt 392 680)
+	(pt 512 680)
+)
+(connector
+	(text "scoreRGB[7..0]" (rect 400 680 498 697)(font "Intel Clear" ))
+	(pt 392 696)
+	(pt 512 696)
+	(bus)
+)
+(connector
+	(text "hitLanded" (rect 72 800 135 817)(font "Intel Clear" ))
 	(pt 64 816)
 	(pt 168 816)
 )
 (connector
-	(text "killIndex[6..0]" (rect 72 816 177 833)(font "Intel Clear" ))
+	(text "hitStage[1..0]" (rect 72 816 170 833)(font "Intel Clear" ))
 	(pt 64 832)
 	(pt 168 832)
-	(bus)
-)
-(connector
-	(text "bigAliens[127..0]" (rect 72 832 191 849)(font "Intel Clear" ))
-	(pt 64 848)
-	(pt 168 848)
 	(bus)
 )
 (connector
@@ -3462,54 +3446,37 @@ agreement for further details.
 	(pt 1440 1504)
 )
 (connector
-	(text "kill" (rect 1328 1504 1356 1521)(font "Intel Clear" ))
+	(text "hitLanded" (rect 1328 1504 1391 1521)(font "Intel Clear" ))
 	(pt 1320 1520)
 	(pt 1440 1520)
 )
 (connector
-	(text "killIndex[6..0]" (rect 1328 1520 1433 1537)(font "Intel Clear" ))
+	(text "hitStage[1..0]" (rect 1328 1520 1426 1537)(font "Intel Clear" ))
 	(pt 1320 1536)
 	(pt 1440 1536)
 	(bus)
 )
 (connector
-	(text "bigAliens[127..0]" (rect 1328 1536 1447 1553)(font "Intel Clear" ))
+	(text "pixelX[10..0]" (rect 1328 1536 1419 1553)(font "Intel Clear" ))
 	(pt 1320 1552)
 	(pt 1440 1552)
 	(bus)
 )
 (connector
-	(text "pixelX[10..0]" (rect 1328 1552 1419 1569)(font "Intel Clear" ))
+	(text "pixelY[10..0]" (rect 1328 1552 1419 1569)(font "Intel Clear" ))
 	(pt 1320 1568)
 	(pt 1440 1568)
 	(bus)
 )
 (connector
-	(text "pixelY[10..0]" (rect 1328 1568 1419 1585)(font "Intel Clear" ))
-	(pt 1320 1584)
-	(pt 1440 1584)
-	(bus)
+	(text "scoreDrawingRequest" (rect 1664 1472 1797 1489)(font "Intel Clear" ))
+	(pt 1656 1488)
+	(pt 1792 1488)
 )
 (connector
-	(text "scoreDrawingRequest" (rect 1680 1472 1813 1489)(font "Intel Clear" ))
-	(pt 1672 1488)
-	(pt 1808 1488)
-)
-(connector
-	(text "scoreRGB[7..0]" (rect 1680 1488 1778 1505)(font "Intel Clear" ))
-	(pt 1672 1504)
-	(pt 1808 1504)
-	(bus)
-)
-(connector
-	(text "scoreDrawingRequest" (rect 400 664 533 681)(font "Intel Clear" ))
-	(pt 392 680)
-	(pt 512 680)
-)
-(connector
-	(text "scoreRGB[7..0]" (rect 400 680 498 697)(font "Intel Clear" ))
-	(pt 392 696)
-	(pt 512 696)
+	(text "scoreRGB[7..0]" (rect 1664 1488 1762 1505)(font "Intel Clear" ))
+	(pt 1656 1504)
+	(pt 1792 1504)
 	(bus)
 )
 (junction (pt 552 968))

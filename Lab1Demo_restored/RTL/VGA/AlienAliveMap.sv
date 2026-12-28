@@ -1,16 +1,17 @@
 // (c) Technion IIT, Department of Electrical Engineering 2025
-// Remembers which aliens in the matrix are still alive.
+// Remembers what is left of every alien in the matrix. An alien takes three hits and
+// changes form after each one (stage 0 -> 1 -> 2 -> dead).
 // Sits between square_object and HartsMatrixBitMap:
-//     InsideRectangle(bitmap) = drawingRequest(square) AND cellAlive
+//     InsideRectangle(bitmap) = drawingRequest(square) AND cellAlive, stage(bitmap) = cellStage
 // so a dead alien is simply never drawn (and can't be hit again).
-// Grid: COLS x ROWS cells of CELL x CELL pixels (default 16 x 8 of 32x32 = 512x256).
+// Grid: COLS x ROWS cells of CELL x CELL pixels (default 12 x 5 of 32x32 = 384x160).
 // allDead: goes high when a WHOLE frame passes with no alien pixel drawn, then stays high
 // until reset. This works whatever the matrix layout is, including empty cells
 // (cells with no alien in HartsMatrixBitMap never get hit, so counting the alive bits could never reach 0).
 
 module AlienAliveMap #(
-	parameter int COLS = 16,
-	parameter int ROWS = 8,
+	parameter int COLS = 12,
+	parameter int ROWS = 5,
 	parameter int CELL_BITS = 5   // 2^5 = 32-pixel cells
 ) (
 	input  logic clk,
@@ -27,13 +28,15 @@ module AlienAliveMap #(
 	input  logic signed [10:0] hitY,
 
 	output logic insideAliveCell,               // to HartsMatrixBitMap InsideRectangle
+	output logic [1:0] cellStage,               // to HartsMatrixBitMap stage: form of the alien drawn now
 	output logic allDead,                       // every alien destroyed: level cleared
 	output logic [ROWS*COLS-1:0] aliveFlat,     // to MonsterShooter: bit (row*COLS + col)
-	output logic kill,                          // one-clock pulse per alien destroyed
-	output logic [6:0] killIndex                // its bit in aliveFlat
+	output logic hitLanded,                     // one-clock pulse when a living alien is hit
+	output logic [1:0] hitStage                 // its form before the hit (2 = destroyed by it)
 );
 
-logic [COLS-1:0] alive [ROWS];   // alive[row][col], 1 = alien still there
+localparam logic [1:0] DEAD = 2'd3;
+logic [1:0] stage [ROWS][COLS];  // 0, 1, 2 = first, second, third form
 
 // cell of the pixel being drawn now
 wire [10:0] curCol = offsetX >> CELL_BITS;
@@ -50,25 +53,28 @@ always_ff @(posedge clk or negedge resetN)
 begin
 	if (!resetN) begin
 		for (int r = 0; r < ROWS; r++)
-			alive[r] <= '1;                     // all aliens alive at start
-		kill      <= 1'b0;
-		killIndex <= '0;
+			for (int c = 0; c < COLS; c++)
+				stage[r][c] <= 2'd0;
+		hitLanded <= 1'b0;
+		hitStage  <= 2'd0;
 	end
 	else begin
-		kill <= 1'b0;
-		if (hit && hitInGrid && alive[hitRow][hitCol]) begin
-			alive[hitRow][hitCol] <= 1'b0;
-			kill      <= 1'b1;
-			killIndex <= hitRow * COLS + hitCol;
+		hitLanded <= 1'b0;
+		if (hit && hitInGrid && stage[hitRow][hitCol] != DEAD) begin
+			stage[hitRow][hitCol] <= stage[hitRow][hitCol] + 2'd1;   // the third hit makes it DEAD
+			hitLanded <= 1'b1;
+			hitStage  <= stage[hitRow][hitCol];
 		end
 	end
 end
 
-assign insideAliveCell = squareDrawingRequest && (curCol < COLS) && (curRow < ROWS)
-                         && alive[curRow][curCol];
+assign cellStage       = ((curCol < COLS) && (curRow < ROWS)) ? stage[curRow][curCol] : DEAD;
+assign insideAliveCell = squareDrawingRequest && (cellStage != DEAD);
+
 always_comb
 	for (int r = 0; r < ROWS; r++)
-		aliveFlat[r*COLS +: COLS] = alive[r];
+		for (int c = 0; c < COLS; c++)
+			aliveFlat[r*COLS + c] = (stage[r][c] != DEAD);
 
 // level cleared = one full frame with no alien drawn
 logic sawAlien, primed;   // primed: skip the first (partial) frame after reset

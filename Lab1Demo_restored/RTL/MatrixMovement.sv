@@ -1,16 +1,18 @@
-module MatrixMovement (
+module MatrixMovement #(
+  parameter int WIDTH = 384                                    // matrix width in pixels
+) (
   input  logic clk, resetN,
   input  logic startOfFrame,
   output logic signed [10:0] topLeftX, topLeftY
 );
   localparam int STEP_X = 8, STEP_Y = 16, FRAMES_PER_STEP = 30; // 2 steps/sec
-  localparam int MIN_X = 0, MAX_X = 640 - 512;                 
+  localparam int MIN_X = 40, MAX_X = 600 - WIDTH;              // inside the borders
   logic dirRight;
   int   cnt;
 
   always_ff @(posedge clk or negedge resetN)
     if (!resetN) begin
-      topLeftX <= 64; topLeftY <= 40; dirRight <= 1; cnt <= 0;
+      topLeftX <= (640 - WIDTH) / 2; topLeftY <= 40; dirRight <= 1; cnt <= 0;
     end else if (startOfFrame) begin
       if (cnt < FRAMES_PER_STEP-1) cnt <= cnt + 1;
       else begin

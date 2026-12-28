@@ -7,8 +7,8 @@
 // Output monsterFire is held for exactly one frame, so BulletPool spawns one bullet.
 
 module MonsterShooter #(
-	parameter int COLS        = 16,
-	parameter int ROWS        = 8,
+	parameter int COLS        = 12,
+	parameter int ROWS        = 5,
 	parameter int CELL        = 32,
 	parameter int FIRE_PERIOD = 45,   // frames between shots (60 = once a second)
 	parameter int JITTER_BITS = 5     // adds 0..31 random frames
