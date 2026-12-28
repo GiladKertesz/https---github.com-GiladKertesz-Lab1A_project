@@ -32,6 +32,10 @@ module	objects_mux	(
 					input		logic [7:0] playerRGB,
 					input 	logic winDrawRequest,
 					input 	logic [7:0] winRGB,
+					input 	logic loseDrawRequest,
+					input 	logic [7:0] loseRGB,
+					input 	logic livesDrawingRequest,
+					input 	logic [7:0] livesRGB,
 			  
 				   output	logic	[7:0] RGBOut
 );
@@ -43,8 +47,10 @@ begin
 	end
 	
 	else begin
-		if (winDrawRequest)
-			RGBOut <= winRGB;  //first priority: win screen covers everything
+		if (loseDrawRequest)
+			RGBOut <= loseRGB;  //first priority: end screens cover everything
+		else if (winDrawRequest)
+			RGBOut <= winRGB;
 		else if (bulletDrawingRequest == 1'b1 )   
 			RGBOut <= bulletRGB;
 		
@@ -56,6 +62,8 @@ begin
 
 				
 //---------------------------------------------------------------------------------		
+		else if (livesDrawingRequest)
+			RGBOut <= livesRGB;
  		else if (HartDrawingRequest == 1'b1)
 				RGBOut <= hartRGB;
 		else if (BGDrawingRequest == 1'b1)

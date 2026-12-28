@@ -358,6 +358,8 @@ set_global_assignment -name SYSTEMVERILOG_FILE RTL/MatrixMovement.sv
 set_global_assignment -name SYSTEMVERILOG_FILE PlayerMovement.sv
 set_global_assignment -name SYSTEMVERILOG_FILE playerBitmap.sv
 set_global_assignment -name SYSTEMVERILOG_FILE RTL/VGA/AlienAliveMap.sv
+set_global_assignment -name SYSTEMVERILOG_FILE RTL/VGA/PlayerLives.sv
+set_global_assignment -name SYSTEMVERILOG_FILE RTL/VGA/LoseScreen.sv
 set_global_assignment -name SYSTEMVERILOG_FILE output_files/BulletPool.sv
 set_global_assignment -name SYSTEMVERILOG_FILE output_files/MonsterShots.sv
 set_instance_assignment -name POST_FIT_CONNECT_TO_SLD_NODE_ENTITY_PORT crc[2] -to auto_signaltap_0|gnd -section_id auto_signaltap_0
@@ -391,6 +393,6 @@ set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_trigger_in[0] 
 set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_trigger_in[1] -to WIN -section_id auto_signaltap_0
 set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[0] -to "BulletPool:inst21|alienHit" -section_id auto_signaltap_0
 set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[1] -to WIN -section_id auto_signaltap_0
-set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
 set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT storage_enable -to WIN -section_id auto_signaltap_0
 set_global_assignment -name SLD_FILE db/stp1_auto_stripped.stp
+set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
