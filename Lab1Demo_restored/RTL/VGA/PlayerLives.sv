@@ -14,6 +14,7 @@ module PlayerLives #(
 	input  logic freeze,             // level won: stop losing lives
 	input  logic [10:0] pixelX,
 	input  logic [10:0] pixelY,
+	input  logic forceLose,          // SW8: end the game now
 
 	output logic gameOver,
 	output logic drawingRequest,
@@ -31,7 +32,7 @@ always_ff @(posedge clk or negedge resetN)
 	else if (playerHit && !freeze && !gameOver)
 		lives <= lives - 1'b1;
 
-assign gameOver = (lives == 0);
+assign gameOver = (lives == 0) || forceLose;
 
 // which heart is under the current pixel
 wire [10:0] relY = pixelY - TOP_Y;

@@ -14,8 +14,6 @@ module	objects_mux	(
 		   // bullet
 					input		logic	bulletDrawingRequest, // two set of inputs per unit
 					input		logic	[7:0] bulletRGB,
-					input		logic boxDrawingRequest,
-					input 	logic [7:0] boxRGB,
 					
 					     
 		  // add the box here 
@@ -59,9 +57,6 @@ begin
 			RGBOut <= bulletRGB;
 		
 		 
-//--- add logic for box here ------------------------------------------------------		
-		else if (boxDrawingRequest == 1'b1 )
-			RGBOut <= boxRGB;
 			
 
 				

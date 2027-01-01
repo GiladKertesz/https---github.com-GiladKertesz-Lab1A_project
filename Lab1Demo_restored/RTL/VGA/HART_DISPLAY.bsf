@@ -136,6 +136,13 @@ agreement for further details.
 		(text "hitStage[1..0]" (rect 201 139 291 158)(font "Intel Clear" (font_size 8)))
 		(line (pt 312 144)(pt 296 144)(line_width 3))
 	)
+	(port
+		(pt 0 112)
+		(input)
+		(text "killHalf" (rect 0 0 48 12)(font "Arial" ))
+		(text "killHalf" (rect 21 107 69 119)(font "Arial" ))
+		(line (pt 0 112)(pt 16 112))
+	)
 	(drawing
 		(rectangle (rect 16 16 296 176))
 	)

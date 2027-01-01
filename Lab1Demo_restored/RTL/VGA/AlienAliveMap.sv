@@ -26,6 +26,7 @@ module AlienAliveMap #(
 	input  logic hit,                           // alienHit from BulletPool
 	input  logic signed [10:0] hitX,
 	input  logic signed [10:0] hitY,
+	input  logic killHalf,                      // cheat: destroy every other alien
 
 	output logic insideAliveCell,               // to HartsMatrixBitMap InsideRectangle
 	output logic [1:0] cellStage,               // to HartsMatrixBitMap stage: form of the alien drawn now
@@ -65,6 +66,11 @@ begin
 			hitLanded <= 1'b1;
 			hitStage  <= stage[hitRow][hitCol];
 		end
+		if (killHalf)
+			for (int r = 0; r < ROWS; r++)
+				for (int c = 0; c < COLS; c++)
+					if ((r + c) % 2)
+						stage[r][c] <= DEAD;
 	end
 end
 

@@ -446,9 +446,9 @@ agreement for further details.
 	)
 )
 (symbol
-	(rect 456 568 760 808)
+	(rect 456 568 760 824)
 	(text "AlienAliveMap" (rect 5 0 73 12)(font "Arial" ))
-	(text "inst1" (rect 8 224 31 236)(font "Arial" ))
+	(text "inst1" (rect 8 240 31 252)(font "Arial" ))
 	(port
 		(pt 0 32)
 		(input)
@@ -575,6 +575,13 @@ agreement for further details.
 		(text "cellStage[1..0]" (rect 193 107 283 119)(font "Arial" ))
 		(line (pt 304 112)(pt 288 112)(line_width 3))
 	)
+	(port
+		(pt 0 224)
+		(input)
+		(text "killHalf" (rect 0 0 48 12)(font "Arial" ))
+		(text "killHalf" (rect 21 219 69 231)(font "Arial" ))
+		(line (pt 0 224)(pt 16 224))
+	)
 	(parameter
 		"COLS"
 		"12"
@@ -591,7 +598,7 @@ agreement for further details.
 		""
 		(type "PARAMETER_SIGNED_DEC")	)
 	(drawing
-		(rectangle (rect 16 16 288 224))
+		(rectangle (rect 16 16 288 240))
 	)
 	(annotation_block (parameter)(rect 760 488 936 568))
 )
@@ -626,6 +633,26 @@ agreement for further details.
 		(line (pt 82 8)(pt 78 12))
 		(line (pt 78 12)(pt 82 8))
 	)
+)
+(pin
+	(input)
+	(rect 192 784 360 800)
+	(text "INPUT" (rect 125 0 153 10)(font "Arial" (font_size 6)))
+	(text "killHalf" (rect 5 0 68 17)(font "Intel Clear" ))
+	(pt 168 8)
+	(drawing
+		(line (pt 84 12)(pt 109 12))
+		(line (pt 84 4)(pt 109 4))
+		(line (pt 113 8)(pt 168 8))
+		(line (pt 84 12)(pt 84 4))
+		(line (pt 109 4)(pt 113 8))
+		(line (pt 109 12)(pt 113 8))
+	)
+	(text "VCC" (rect 128 7 148 17)(font "Arial" (font_size 6)))
+)
+(connector
+	(pt 360 792)
+	(pt 456 792)
 )
 (connector
 	(text "cellStage[1..0]" (rect 768 664 873 681)(font "Intel Clear" ))

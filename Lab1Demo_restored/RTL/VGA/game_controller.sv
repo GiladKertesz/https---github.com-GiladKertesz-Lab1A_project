@@ -10,7 +10,6 @@ module	game_controller	(
 			input	logic	startOfFrame,  // short pulse every start of frame 30Hz 
 			input	logic	drawing_request_bullet,
 			input	logic	drawing_request_boarders,
-			input	logic	drawing_request_number,
 
 //---------------------#1-add input drawing request of number/box
 		
@@ -49,16 +48,14 @@ module	game_controller	(
 );
 
 logic flag ; // a semaphore to set the output only once per frame regardless of number of collisions 
-logic collision_bullet_number; // collision between bullet and number - is not output
 
 //assign collision = (drawing_request_bullet && drawing_request_boarders);// any collision --> comment after updating with #4 or #5 
 
 //---------------------#4-update  collision  conditions - add collision between bullet and number   ----------------------------
 
-assign collision_bullet_number = drawing_request_bullet && drawing_request_number;
 assign collision_bullet_borders = (drawing_request_bullet && drawing_request_boarders);
 
-assign collision = collision_bullet_borders || (collision_bullet_number) || collision_bullet_Hart; // any collision
+assign collision = collision_bullet_borders || collision_bullet_Hart; // any collision
 
 
 //---------------------#4-end update  collision  conditions - add collision between bullet and number	-------------------------
@@ -92,7 +89,7 @@ begin
 		winDrawRequest <= win;           // 1 when win, else 0
 		if (startOfFrame)
 			flag <= 1'b0;                // reset for next frame
-		if (collision_bullet_number && (flag == 1'b0)) begin
+		if (collision && (flag == 1'b0)) begin
 			flag           <= 1'b1;      // enter only once
 			SingleHitPulse <= 1'b1;
 		end

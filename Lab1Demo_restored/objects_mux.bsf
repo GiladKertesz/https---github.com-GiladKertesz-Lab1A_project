@@ -53,20 +53,6 @@ agreement for further details.
 		(line (pt 0 80)(pt 16 80)(line_width 3))
 	)
 	(port
-		(pt 0 96)
-		(input)
-		(text "boxDrawingRequest" (rect 0 0 80 12)(font "Arial" ))
-		(text "boxDrawingRequest" (rect 21 91 101 103)(font "Arial" ))
-		(line (pt 0 96)(pt 16 96)(line_width 1))
-	)
-	(port
-		(pt 0 112)
-		(input)
-		(text "boxRGB[7..0]" (rect 0 0 55 12)(font "Arial" ))
-		(text "boxRGB[7..0]" (rect 21 107 76 119)(font "Arial" ))
-		(line (pt 0 112)(pt 16 112)(line_width 3))
-	)
-	(port
 		(pt 0 128)
 		(input)
 		(text "HartDrawingRequest" (rect 0 0 83 12)(font "Arial" ))
